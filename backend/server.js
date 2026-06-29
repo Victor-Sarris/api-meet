@@ -32,7 +32,7 @@ app.use(
   cors({
     origin: process.env.FRONTEND_URL || "http://localhost:5173",
     methods: ["GET", "POST"],
-  })
+  }),
 );
 
 // Interpreta o corpo das requisições como JSON
@@ -66,7 +66,7 @@ function validarAcessoSessao(userId, roomId) {
 
   // Busca a sessão correspondente à sala informada
   const sessao = db.sessions.find(
-    (s) => s.roomId === roomId && s.status === "active"
+    (s) => s.roomId === roomId && s.status === "active",
   );
 
   if (!sessao) {
@@ -128,8 +128,7 @@ app.post("/api/meet/token", async (req, res) => {
 
     if (!valido) {
       return res.status(403).json({
-        erro:
-          "Acesso negado. Nenhuma sessão ativa encontrada para este usuário e sala.",
+        erro: "Acesso negado. Nenhuma sessão ativa encontrada para este usuário e sala.",
       });
     }
 
@@ -180,7 +179,7 @@ app.post("/api/meet/token", async (req, res) => {
         identity: userId,
         name: participante.name, // Nome exibido na interface
         ttl: parseInt(process.env.TOKEN_TTL_SECONDS || "3600"), // Tempo de vida do token
-      }
+      },
     );
 
     // Adiciona as permissões ao token
@@ -218,6 +217,6 @@ app.listen(PORT, () => {
   console.log(`\n🌿 Therapy Meet API rodando em http://localhost:${PORT}`);
   console.log(`   Health check: http://localhost:${PORT}/api/health`);
   console.log(
-    `   LiveKit Host: ${process.env.LIVEKIT_HOST || "não configurado"}\n`
+    `   LiveKit Host: ${process.env.LIVEKIT_HOST || "não configurado"}\n`,
   );
 });
