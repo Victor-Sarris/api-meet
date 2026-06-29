@@ -1,0 +1,40 @@
+{
+  "sessions": [
+    {
+      "id": "sess_001",
+      "roomId": "sala-joao-dra-ana",
+      "scheduledAt": "2025-07-15T10:00:00.000Z",
+      "status": "active",
+      "participants": [
+        {
+          "userId": "psi_ana_lima",
+          "name": "Dra. Ana Lima",
+          "role": "psicologo"
+        },
+        {
+          "userId": "pac_joao_silva",
+          "name": "João Silva",
+          "role": "paciente"
+        }
+      ]
+    },
+    {
+      "id": "sess_002",
+      "roomId": "sala-maria-dr-carlos",
+      "scheduledAt": "2025-07-15T14:00:00.000Z",
+      "status": "active",
+      "participants": [
+        {
+          "userId": "psi_carlos_mendes",
+          "name": "Dr. Carlos Mendes",
+          "role": "psicologo"
+        },
+        {
+          "userId": "pac_maria_souza",
+          "name": "Maria Souza",
+          "role": "paciente"
+        }
+      ]
+    }
+  ]
+}
